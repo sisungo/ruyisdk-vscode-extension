@@ -364,7 +364,7 @@ export class BuildService implements vscode.Disposable {
          * If a venv is active, the activation script is sourced first.
          */
         const shellCmd = [step.command, ...step.args].join(' ')
-        spawnCmd = 'bash'
+        spawnCmd = 'sh'
         if (venvPath) {
           spawnArgs = ['-c', 'source "$RUYI_ACTIVATE_SCRIPT" && ' + shellCmd]
           spawnEnv.RUYI_ACTIVATE_SCRIPT = activateScript
